@@ -61,10 +61,10 @@
 
     const catalogo = document.getElementById("catalogo");
 
-    function tarjeta(p) {
+    function tarjeta(p, i) {
       const msg = encodeURIComponent(`Hola, me interesa: ${p.nombre} (${MONEDA} ${p.precio}). ¿Sigue disponible?`);
       const foto = p.imagen
-        ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">`
+        ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" width="800" height="800" decoding="async" ${i < 4 ? 'fetchpriority="high"' : 'loading="lazy"'}>`
         : `<div class="sin-foto">Foto próximamente</div>`;
       const sello = p.vendido ? `<span class="sello">Vendido</span>` : "";
 

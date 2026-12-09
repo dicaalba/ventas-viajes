@@ -24,7 +24,7 @@ const PRODUCTOS = [
     precio: 5250,
     precioRegular: 5990, // EJEMPLO
     stock: 1, // EJEMPLO
-    imagen: "fotos/iphone-18-pro-max.png",
+    imagen: "fotos/iphone-18-pro-max.webp",
     vendido: false,
   },
   {
@@ -35,7 +35,7 @@ const PRODUCTOS = [
     precio: 2750,
     precioRegular: 3290, // EJEMPLO
     stock: 1, // EJEMPLO
-    imagen: "fotos/philips-lumea.png",
+    imagen: "fotos/philips-lumea.webp",
     vendido: false,
   },
   {
@@ -46,7 +46,7 @@ const PRODUCTOS = [
     precio: 800,
     precioRegular: 949, // EJEMPLO
     stock: 2, // EJEMPLO
-    imagen: "fotos/airpods-pro-3.png",
+    imagen: "fotos/airpods-pro-3.webp",
     vendido: false,
   },
   {
@@ -57,7 +57,7 @@ const PRODUCTOS = [
     precio: 1100,
     precioRegular: 1299, // EJEMPLO
     stock: 1, // EJEMPLO
-    imagen: "fotos/apple-watch-se3.png",
+    imagen: "fotos/apple-watch-se3.webp",
     vendido: false,
   },
   {
@@ -68,7 +68,7 @@ const PRODUCTOS = [
     precio: 990,
     precioRegular: 1190, // EJEMPLO
     stock: 1, // EJEMPLO
-    imagen: "fotos/kindle-oasis.png",
+    imagen: "fotos/kindle-oasis.webp",
     vendido: false,
   },
   {
@@ -79,7 +79,7 @@ const PRODUCTOS = [
     precio: 600,
     precioRegular: 749, // EJEMPLO
     stock: 1, // EJEMPLO
-    imagen: "fotos/puma.png",
+    imagen: "fotos/puma.webp",
     vendido: false,
   },
   {
@@ -90,7 +90,7 @@ const PRODUCTOS = [
     precio: 140,
     precioRegular: 189, // EJEMPLO
     stock: 1, // EJEMPLO
-    imagen: "fotos/short-nike.png",
+    imagen: "fotos/short-nike.webp",
     vendido: false,
   },
   {
@@ -101,7 +101,7 @@ const PRODUCTOS = [
     precio: 80,
     precioRegular: 119, // EJEMPLO
     stock: 1, // EJEMPLO
-    imagen: "fotos/eos-locion.png",
+    imagen: "fotos/eos-locion.webp",
     vendido: false,
   },
   {
@@ -112,7 +112,7 @@ const PRODUCTOS = [
     precio: 110,
     precioRegular: 149, // EJEMPLO
     stock: 1, // EJEMPLO
-    imagen: "fotos/therabreath-enjuague.png",
+    imagen: "fotos/therabreath-enjuague.webp",
     vendido: false,
   },
   {
@@ -123,7 +123,7 @@ const PRODUCTOS = [
     precio: 28,
     precioRegular: 39, // EJEMPLO
     stock: 3, // EJEMPLO
-    imagen: "fotos/therabreath.png",
+    imagen: "fotos/therabreath.webp",
     vendido: false,
   },
   {
@@ -134,7 +134,7 @@ const PRODUCTOS = [
     precio: 120,
     precioRegular: 169, // EJEMPLO
     stock: 2, // EJEMPLO
-    imagen: "fotos/therabreath-pasta.png",
+    imagen: "fotos/therabreath-pasta.webp",
     vendido: false,
   },
   {
@@ -145,7 +145,7 @@ const PRODUCTOS = [
     precio: 63,
     precioRegular: 89, // EJEMPLO
     stock: 1, // EJEMPLO
-    imagen: "fotos/crest-pasta.png",
+    imagen: "fotos/crest-pasta.webp",
     vendido: false,
   },
   {
@@ -156,7 +156,7 @@ const PRODUCTOS = [
     precio: 45,
     precioRegular: 69, // EJEMPLO
     stock: 3, // EJEMPLO
-    imagen: "fotos/cerave-locion-hidratante.png",
+    imagen: "fotos/cerave-locion-hidratante.webp",
     vendido: false,
   },
   {
@@ -167,7 +167,7 @@ const PRODUCTOS = [
     precio: 45,
     precioRegular: 69, // EJEMPLO
     stock: 2, // EJEMPLO
-    imagen: "fotos/cerave-limpiador-espumoso.png",
+    imagen: "fotos/cerave-limpiador-espumoso.webp",
     vendido: false,
   },
   {
@@ -178,7 +178,7 @@ const PRODUCTOS = [
     precio: 45,
     precioRegular: 69, // EJEMPLO
     stock: 3, // EJEMPLO
-    imagen: "fotos/cerave-limpiador-hidratante.png",
+    imagen: "fotos/cerave-limpiador-hidratante.webp",
     vendido: false,
   },
   {
@@ -189,7 +189,7 @@ const PRODUCTOS = [
     precio: 130,
     precioRegular: 179, // EJEMPLO
     stock: 3, // EJEMPLO
-    imagen: "fotos/la-roche-posay-crema.png",
+    imagen: "fotos/la-roche-posay-crema.webp",
     vendido: false,
   },
 ];
