@@ -3,54 +3,138 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
   <title>Artículos de mi viaje en venta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
+  <header class="cabecera">
+    <p class="meta" id="meta"></p>
     <h1 id="titulo"></h1>
-    <p id="subtitulo"></p>
+    <p class="subtitulo" id="subtitulo"></p>
   </header>
 
+  <nav class="filtros" aria-label="Categorías">
+    <div class="filtros-lista" id="filtros"></div>
+  </nav>
+
   <main>
-    <section id="catalogo" class="catalogo"></section>
+    <section id="catalogo" class="catalogo" aria-live="polite"></section>
   </main>
 
-  <footer>
-    <a id="contacto" class="btn" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+  <footer class="contacto">
+    <p>¿Tienes dudas?</p>
+    <a id="contacto" class="btn" target="_blank" rel="noopener"></a>
   </footer>
 
   <script src="productos.js"></script>
   <script>
+    // Ícono de burbuja de chat para el botón de contacto
+    const ICONO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11c0 2 .8 3.8 2.2 5.2L4 21l4.2-1.5c1.1.3 2.3.5 3.8.5 5 0 9-3.6 9-8s-4-9-9-9z"/></svg>`;
+
     // Escapa texto para evitar insertar HTML no deseado
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-    document.getElementById("titulo").textContent = TITULO;
-    document.getElementById("subtitulo").textContent = SUBTITULO;
+    // Disponibles primero, vendidos al final (se conserva el orden original dentro de cada grupo)
+    const ORDENADOS = [...PRODUCTOS.filter((p) => !p.vendido), ...PRODUCTOS.filter((p) => p.vendido)];
+    const disponibles = PRODUCTOS.filter((p) => !p.vendido).length;
+
     document.title = TITULO;
-    document.getElementById("contacto").href = `https://wa.me/${WHATSAPP}`;
+    document.getElementById("titulo").textContent = TITULO;
+    // El subtítulo es un enlace directo al chat de WhatsApp
+    const subtitulo = document.getElementById("subtitulo");
+    const enlace = document.createElement("a");
+    enlace.href = `https://wa.me/${WHATSAPP}`;
+    enlace.target = "_blank";
+    enlace.rel = "noopener";
+    enlace.textContent = SUBTITULO;
+    subtitulo.appendChild(enlace);
+    
+
+    const contacto = document.getElementById("contacto");
+    contacto.href = `https://wa.me/${WHATSAPP}`;
+    contacto.innerHTML = `${ICONO}Escríbeme por WhatsApp`;
 
     const catalogo = document.getElementById("catalogo");
-    catalogo.innerHTML = PRODUCTOS.map((p) => {
+
+    function tarjeta(p) {
       const msg = encodeURIComponent(`Hola, me interesa: ${p.nombre} (${MONEDA} ${p.precio}). ¿Sigue disponible?`);
       const foto = p.imagen
         ? `<img src="${esc(p.imagen)}" alt="${esc(p.nombre)}" loading="lazy">`
-        : `<div class="sin-foto">Sin foto</div>`;
+        : `<div class="sin-foto">Foto próximamente</div>`;
+      const sello = p.vendido ? `<span class="sello">Vendido</span>` : "";
+
+      // Bloque de precio: precio oferta + comparación con otras tiendas (opcional)
+      const ahorro = !p.vendido && p.precioRegular > p.precio
+        ? Math.round((1 - p.precio / p.precioRegular) * 100)
+        : 0;
+      const ahorroSoles = ahorro > 0 ? p.precioRegular - p.precio : 0;
+      const precio = `
+        <div class="oferta">
+          <div class="oferta-cabecera">
+            <span class="oferta-etiqueta">${ahorro > 0 ? "Precio oferta" : "Precio"}</span>
+            ${ahorro > 0 ? `<span class="ahorro">-${ahorro}%</span>` : ""}
+          </div>
+          <p class="oferta-precio">${esc(MONEDA)} ${esc(p.precio)}</p>
+          ${ahorro > 0
+            ? `<p class="oferta-compara">Otras tiendas <s>${esc(MONEDA)} ${esc(p.precioRegular)}</s><br><strong>Ahorras ${esc(MONEDA)} ${esc(ahorroSoles)}</strong></p>`
+            : ""}
+        </div>`;
+
+      // Unidades disponibles (opcional). Con 1 o 2 se resalta la escasez
+      let stock = "";
+      if (!p.vendido && p.stock > 0) {
+        const texto = p.stock === 1 ? "Última unidad" : `${p.stock} unidades disponibles`;
+        stock = `<p class="stock ${p.stock <= 2 ? "poco" : ""} ${p.stock === 1 ? "ultima" : ""}"><span class="punto" aria-hidden="true"></span>${texto}</p>`;
+      }
+
       const accion = p.vendido
-        ? `<span class="vendido">Vendido</span>`
-        : `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${msg}">Consultar por WhatsApp</a>`;
+        ? ""
+        : `<a class="btn" target="_blank" rel="noopener" aria-label="Comprar ${esc(p.nombre)} por WhatsApp"
+              href="https://wa.me/${WHATSAPP}?text=${msg}">${ICONO}<span>Comprar<span class="largo"> por WhatsApp</span></span></a>`;
+
       return `
         <article class="tarjeta ${p.vendido ? "es-vendido" : ""}">
-          ${foto}
+          <div class="foto">${foto}${sello}</div>
           <div class="info">
             <h2>${esc(p.nombre)}</h2>
-            <p>${esc(p.descripcion)}</p>
-            <p class="precio">${esc(MONEDA)} ${esc(p.precio)}</p>
-            ${accion}
+            <p class="detalle">${esc(p.descripcion)}</p>
+            <div class="pie">
+              ${precio}
+              ${stock}
+              ${accion}
+            </div>
           </div>
         </article>`;
-    }).join("");
+    }
+
+    function mostrar(categoria) {
+      const lista = categoria === "Todo"
+        ? ORDENADOS
+        : ORDENADOS.filter((p) => p.categoria === categoria);
+      catalogo.innerHTML = lista.length
+        ? lista.map(tarjeta).join("")
+        : `<p class="vacio">No hay artículos en esta categoría.</p>`;
+    }
+
+    // Filtros: "Todo" más las categorías que existan en productos.js
+    const categorias = ["Todo", ...new Set(PRODUCTOS.map((p) => p.categoria).filter(Boolean))];
+    const filtros = document.getElementById("filtros");
+    filtros.innerHTML = categorias.map((c, i) =>
+      `<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="${i === 0}">${esc(c)}</button>`
+    ).join("");
+    filtros.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      filtros.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === chip));
+      mostrar(chip.dataset.cat);
+    });
+
+    mostrar("Todo");
   </script>
 </body>
 </html>

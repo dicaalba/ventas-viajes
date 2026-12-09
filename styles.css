@@ -1,69 +1,365 @@
+/* ===== Tokens =====
+   Mundo: maleta de viaje. Papel kraft, tinta de pasaporte, sello de aduana. */
+:root {
+  --papel: #ffffff;          /* fondo de página */
+  --superficie: #ffffff;     /* tarjetas y fotos (las fotos tienen fondo blanco) */
+  --tinta: #1c2733;          /* texto principal y etiqueta de precio */
+  --tinta-2: #4b5662;        /* texto secundario */
+  --tinta-3: #7a848e;        /* metadatos */
+  --linea: rgba(28, 39, 51, .10);
+  --accion: #17724a;         /* único color de acción (contacto) */
+  --accion-hover: #125c3b;
+  --sello: #b3372a;          /* solo para "Vendido" */
+  --oferta-fondo: #fbf3e3;   /* panel de precio (papel cálido) */
+  --oferta-marca: #f5b82e;   /* insignia de descuento (ámbar) */
+  --oferta-texto: #8a4f00;   /* texto de oferta, contraste AA sobre el panel */
+
+  --radio-chip: 999px;
+  --radio-boton: 10px;
+  --radio-tarjeta: 14px;
+
+  /* Escala de espacio base 4px */
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px; --e7: 48px;
+
+  --sombra: 0 0 0 1px rgba(28, 39, 51, .06), 0 1px 2px -1px rgba(28, 39, 51, .08), 0 2px 6px rgba(28, 39, 51, .04);
+
+  --fuente-titulo: "Fraunces", Georgia, "Times New Roman", serif;
+  --fuente-texto: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: #faf6f0;
-  color: #2b2b2b;
+  font-family: var(--fuente-texto);
+  font-size: 15px;
+  line-height: 1.5;
+  background: var(--papel);
+  color: var(--tinta);
+  -webkit-font-smoothing: antialiased;
 }
 
-header {
-  text-align: center;
-  padding: 2.5rem 1rem 1.5rem;
-}
-header h1 { margin: 0 0 .5rem; font-size: 2rem; }
-header p { margin: 0; color: #666; }
-
-.catalogo {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.25rem;
-  max-width: 1100px;
+/* ===== Cabecera ===== */
+.cabecera {
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 1rem;
+  padding: var(--e6) var(--e4) var(--e4);
+}
+.meta {
+  margin: 0 0 var(--e2);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+  font-variant-numeric: tabular-nums;
+}
+.cabecera h1 {
+  margin: 0;
+  max-width: 18ch;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(30px, 7vw, 48px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+.cabecera .subtitulo {
+  margin: var(--e3) 0 0;
+  max-width: 44ch;
+  color: var(--tinta-2);
+  text-wrap: pretty;
+}
+.cabecera .subtitulo a {
+  color: var(--accion);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color .15s var(--ease);
+}
+.cabecera .subtitulo a:hover { color: var(--accion-hover); }
+.cabecera .subtitulo a:focus-visible {
+  outline: 2px solid var(--accion);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ===== Filtros ===== */
+.filtros {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: color-mix(in srgb, var(--papel) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linea);
+}
+.filtros-lista {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--e3) var(--e4);
+  display: flex;
+  gap: var(--e2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filtros-lista::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex: none;
+  min-height: 40px;
+  padding: 0 var(--e4);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio-chip);
+  background: transparent;
+  color: var(--tinta-2);
+  font: 500 14px/1 var(--fuente-texto);
+  cursor: pointer;
+  transition: background-color .15s var(--ease), color .15s var(--ease), transform .15s var(--ease);
+}
+.chip:hover { background: rgba(28, 39, 51, .05); }
+.chip:active { transform: scale(.97); }
+.chip[aria-pressed="true"] {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: #fff;
+}
+
+/* ===== Catálogo ===== */
+.catalogo {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--e4);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e3);
+}
+@media (min-width: 720px) {
+  .catalogo { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e4); }
+}
+@media (min-width: 1040px) {
+  .catalogo { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .tarjeta {
-  background: #fff;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
   display: flex;
   flex-direction: column;
+  background: var(--superficie);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  transition: transform .2s var(--ease);
 }
-.tarjeta img, .sin-foto {
-  width: 100%;
-  aspect-ratio: 4 / 3;
+@media (hover: hover) {
+  .tarjeta:hover { transform: translateY(-2px); }
+}
+
+/* Foto: cuadrada, completa, con aire alrededor */
+.foto {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  padding: var(--e3);
+  background: var(--superficie);
+}
+.foto img {
+  position: absolute;
+  inset: var(--e3);
+  width: calc(100% - 2 * var(--e3));
+  height: calc(100% - 2 * var(--e3));
   object-fit: contain;
-  background: #fff;
 }
-.sin-foto { display: grid; place-items: center; color: #999; }
+.sin-foto {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--linea);
+  border-radius: 8px;
+  color: var(--tinta-3);
+  font-size: 13px;
+}
 
-.info { padding: 1rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
-.info h2 { margin: 0; font-size: 1.1rem; }
-.info p { margin: 0; font-size: .95rem; color: #555; }
-.info .precio { font-weight: 700; font-size: 1.2rem; color: #2b2b2b; margin-top: auto; }
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e1);
+  flex: 1;
+  padding: var(--e3);
+  border-top: 1px solid var(--linea);
+}
+.info h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.info .detalle {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--tinta-2);
+  text-wrap: pretty;
+}
 
+.pie {
+  margin-top: auto;
+  padding-top: var(--e3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--e2);
+}
+.pie .btn { margin-top: var(--e1); }
+
+/* Disponibilidad */
+.stock {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--tinta-2);
+}
+.stock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accion);
+  font-weight: 500;
+}
+.stock .punto {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accion);
+}
+.stock.poco { font-weight: 700; }
+.stock.ultima { color: var(--sello); }
+.stock.ultima .punto { background: var(--sello); }
+.largo { display: none; }
+@media (min-width: 720px) { .largo { display: inline; } }
+
+/* ===== Bloque de precio ===== */
+.oferta {
+  padding: var(--e3);
+  border-radius: 10px;
+  background: var(--oferta-fondo);
+}
+.oferta-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e2);
+  min-height: 22px;
+}
+.oferta-etiqueta {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--oferta-texto);
+}
+.ahorro {
+  padding: 3px 8px;
+  border-radius: var(--radio-chip);
+  background: var(--oferta-marca);
+  color: #2b1d00;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.oferta-precio {
+  margin: var(--e1) 0 0;
+  font-family: var(--fuente-titulo);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  color: var(--tinta);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.oferta-compara {
+  margin: var(--e2) 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--tinta-2);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.oferta-compara s { text-decoration-thickness: 1px; }
+.oferta-compara strong { color: var(--oferta-texto); font-weight: 700; }
+
+
+/* ===== Botón de acción ===== */
 .btn {
-  display: inline-block;
-  text-align: center;
-  background: #25d366;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e2);
+  min-height: 44px;
+  padding: 0 var(--e4);
+  border-radius: var(--radio-boton);
+  background: var(--accion);
   color: #fff;
+  font: 600 14px/1 var(--fuente-texto);
   text-decoration: none;
-  font-weight: 600;
-  padding: .7rem 1rem;
-  border-radius: 8px;
+  transition: background-color .15s var(--ease), transform .15s var(--ease);
 }
-.btn:hover { background: #1ebe5b; }
+.btn:hover { background: var(--accion-hover); }
+.btn:active { transform: scale(.97); }
+.btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 
-.vendido {
+.btn:focus-visible, .chip:focus-visible {
+  outline: 2px solid var(--accion);
+  outline-offset: 2px;
+}
+
+/* ===== Vendido: sello de aduana ===== */
+.es-vendido .foto img,
+.es-vendido .sin-foto { filter: grayscale(1); opacity: .45; }
+.es-vendido .oferta { background: rgba(28, 39, 51, .05); }
+.es-vendido .oferta-precio { color: var(--tinta-3); text-decoration: line-through; }
+.sello {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 4px 14px;
+  border: 2px solid var(--sello);
+  border-radius: 6px;
+  color: var(--sello);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  background: rgba(255, 255, 255, .6);
+}
+
+.vacio {
+  grid-column: 1 / -1;
+  padding: var(--e7) 0;
   text-align: center;
-  padding: .7rem 1rem;
-  border-radius: 8px;
-  background: #ddd;
-  color: #777;
-  font-weight: 600;
+  color: var(--tinta-3);
 }
-.es-vendido img, .es-vendido .sin-foto { filter: grayscale(1); opacity: .6; }
 
-footer { text-align: center; padding: 2rem 1rem 3rem; }
+/* ===== Pie de página ===== */
+.contacto {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--e6) var(--e4) var(--e7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--e3);
+  color: var(--tinta-2);
+  text-align: center;
+}
+.contacto p { margin: 0; }
+.contacto .btn { padding: 0 var(--e5); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta, .btn, .chip { transition: none; }
+  .tarjeta:hover, .btn:active, .chip:active { transform: none; }
+}

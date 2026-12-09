@@ -8,117 +8,187 @@ const MONEDA = "S/"; // Cambia según tu moneda: "$", "S/", "€", etc.
 // ====== ARTÍCULOS ======
 // Para agregar uno, copia un bloque y cambia los datos.
 // "imagen": ruta a una foto dentro de la carpeta "fotos" (ej: "fotos/bolso.jpg"). Si la dejas vacía se muestra un recuadro.
+// "categoria": agrupa los artículos en los filtros de la web (Tecnología, Belleza, etc.).
+// "marca": nombre de la marca (dato interno, no se muestra en la tarjeta).
+// "stock": unidades disponibles. Si lo omites no se muestra.
+// "precioRegular": (opcional) precio en otras tiendas. Se muestra tachado con el % de ahorro; "precio" es el precio oferta.
 // "vendido": true marca el artículo como vendido.
+// IMPORTANTE: precioRegular y stock son DATOS DE EJEMPLO (marcados con "// EJEMPLO").
+// Reemplázalos por los reales antes de compartir la web.
 const PRODUCTOS = [
   {
     nombre: "Apple iPhone 18 Pro",
+    marca: "Apple",
+    categoria: "Tecnología",
     descripcion: "256 GB, color borgoña. Traído de USA.",
     precio: 5250,
+    precioRegular: 5990, // EJEMPLO
+    stock: 1, // EJEMPLO
     imagen: "fotos/iphone-18-pro-max.png",
     vendido: false,
   },
   {
     nombre: "Depilador Philips Lumea 9000 IPL",
+    marca: "Philips",
+    categoria: "Belleza",
     descripcion: "Depilación con luz pulsada para cuerpo, rostro, bikini y axilas.",
     precio: 2750,
+    precioRegular: 3290, // EJEMPLO
+    stock: 1, // EJEMPLO
     imagen: "fotos/philips-lumea.png",
     vendido: false,
   },
   {
     nombre: "Apple AirPods Pro 3",
+    marca: "Apple",
+    categoria: "Tecnología",
     descripcion: "Audífonos inalámbricos con cancelación activa de ruido.",
     precio: 800,
+    precioRegular: 949, // EJEMPLO
+    stock: 2, // EJEMPLO
     imagen: "fotos/airpods-pro-3.png",
     vendido: false,
   },
   {
     nombre: "Apple Watch SE 3",
+    marca: "Apple",
+    categoria: "Tecnología",
     descripcion: "Reloj inteligente en color beige.",
     precio: 1100,
+    precioRegular: 1299, // EJEMPLO
+    stock: 1, // EJEMPLO
     imagen: "fotos/apple-watch-se3.png",
     vendido: false,
   },
   {
     nombre: "Kindle Oasis",
+    marca: "Amazon",
+    categoria: "Tecnología",
     descripcion: "Lector de libros electrónicos con 32 GB de almacenamiento.",
     precio: 990,
+    precioRegular: 1190, // EJEMPLO
+    stock: 1, // EJEMPLO
     imagen: "fotos/kindle-oasis.png",
     vendido: false,
   },
   {
     nombre: "Zapatillas PUMA Foreverrun Nitro",
+    marca: "PUMA",
+    categoria: "Ropa y calzado",
     descripcion: "Zapatillas de running para hombre. Talla 9 US / 42 EUR.",
     precio: 600,
+    precioRegular: 749, // EJEMPLO
+    stock: 1, // EJEMPLO
     imagen: "fotos/puma.png",
     vendido: false,
   },
   {
     nombre: "Short Nike Standard Fit",
+    marca: "Nike",
+    categoria: "Ropa y calzado",
     descripcion: "Talla 30, color celeste.",
     precio: 140,
-    imagen: "",
+    precioRegular: 189, // EJEMPLO
+    stock: 1, // EJEMPLO
+    imagen: "fotos/short-nike.png",
     vendido: false,
   },
   {
     nombre: "eos Shea Better, loción corporal",
+    marca: "eos",
+    categoria: "Belleza",
     descripcion: "Aroma Vanilla Cashmere. Frasco de 473 ml.",
-    precio: 75,
+    precio: 80,
+    precioRegular: 119, // EJEMPLO
+    stock: 1, // EJEMPLO
     imagen: "fotos/eos-locion.png",
     vendido: false,
   },
   {
     nombre: "TheraBreath enjuague bucal blanqueador",
+    marca: "TheraBreath",
+    categoria: "Cuidado bucal",
     descripcion: "Sabor Dazzling Mint. Botella de 1 litro.",
     precio: 110,
+    precioRegular: 149, // EJEMPLO
+    stock: 1, // EJEMPLO
     imagen: "fotos/therabreath-enjuague.png",
     vendido: false,
   },
   {
     nombre: "TheraBreath enjuague bucal (tamaño pequeño)",
+    marca: "TheraBreath",
+    categoria: "Cuidado bucal",
     descripcion: "Presentación pequeña, práctica para llevar.",
-    precio: 25,
+    precio: 28,
+    precioRegular: 39, // EJEMPLO
+    stock: 3, // EJEMPLO
     imagen: "",
     vendido: false,
   },
   {
     nombre: "TheraBreath pasta de dientes blanqueadora",
+    marca: "TheraBreath",
+    categoria: "Cuidado bucal",
     descripcion: "Pack de 2 unidades.",
     precio: 120,
+    precioRegular: 169, // EJEMPLO
+    stock: 2, // EJEMPLO
     imagen: "fotos/therabreath-pasta.png",
     vendido: false,
   },
   {
     nombre: "Crest pasta de dientes blanqueadora",
+    marca: "Crest",
+    categoria: "Cuidado bucal",
     descripcion: "Crest 3D White Brilliance (Ultrawhite).",
     precio: 63,
+    precioRegular: 89, // EJEMPLO
+    stock: 1, // EJEMPLO
     imagen: "fotos/crest-pasta.png",
     vendido: false,
   },
   {
     nombre: "CeraVe loción hidratante para rostro y cuerpo",
+    marca: "CeraVe",
+    categoria: "Belleza",
     descripcion: "Para piel normal a seca. 87 ml.",
     precio: 45,
+    precioRegular: 69, // EJEMPLO
+    stock: 3, // EJEMPLO
     imagen: "fotos/cerave-locion-hidratante.png",
     vendido: false,
   },
   {
     nombre: "CeraVe limpiador facial espumoso",
+    marca: "CeraVe",
+    categoria: "Belleza",
     descripcion: "Con ácido hialurónico y niacinamida. Para piel grasa. 87 ml.",
     precio: 45,
+    precioRegular: 69, // EJEMPLO
+    stock: 2, // EJEMPLO
     imagen: "fotos/cerave-limpiador-espumoso.png",
     vendido: false,
   },
   {
     nombre: "CeraVe limpiador facial hidratante",
+    marca: "CeraVe",
+    categoria: "Belleza",
     descripcion: "Con ácido hialurónico y glicerina. Para piel normal a seca. 87 ml.",
     precio: 45,
+    precioRegular: 69, // EJEMPLO
+    stock: 3, // EJEMPLO
     imagen: "fotos/cerave-limpiador-hidratante.png",
     vendido: false,
   },
   {
     nombre: "La Roche-Posay crema facial hidratante Double Repair",
+    marca: "La Roche-Posay",
+    categoria: "Belleza",
     descripcion: "Crema hidratante para el rostro. 75 ml.",
     precio: 130,
+    precioRegular: 179, // EJEMPLO
+    stock: 3, // EJEMPLO
     imagen: "fotos/la-roche-posay-crema.png",
     vendido: false,
   },
