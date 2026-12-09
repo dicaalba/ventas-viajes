@@ -17,7 +17,7 @@ const MONEDA = "S/"; // Cambia según tu moneda: "$", "S/", "€", etc.
 // Reemplázalos por los reales antes de compartir la web.
 const PRODUCTOS = [
   {
-    nombre: "Apple iPhone 18 Pro",
+    nombre: "Apple iPhone 18 Pro Max",
     marca: "Apple",
     categoria: "Tecnología",
     descripcion: "256 GB, color borgoña. Traído de USA.",
