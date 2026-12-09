@@ -123,7 +123,7 @@ const PRODUCTOS = [
     precio: 28,
     precioRegular: 39, // EJEMPLO
     stock: 3, // EJEMPLO
-    imagen: "",
+    imagen: "fotos/therabreath.png",
     vendido: false,
   },
   {
