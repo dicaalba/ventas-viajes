@@ -125,14 +125,69 @@
         </article>`;
     }
 
+    // ===== Google Analytics 4 (solo si GA_ID tiene valor en productos.js) =====
+    if (GA_ID) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("js", new Date());
+      gtag("config", GA_ID);
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`;
+      document.head.appendChild(s);
+    }
+    const medir = (evento, datos) => { if (window.gtag) gtag("event", evento, datos); };
+    const itemGA = (p) => ({
+      item_id: p.nombre,
+      item_name: p.nombre,
+      item_brand: p.marca,
+      item_category: p.categoria,
+      price: p.precio,
+      currency: "PEN",
+    });
+
+    // Artículos que se están mostrando (para saber cuál se vio o se tocó)
+    let visibles = [];
+    const vistos = new Set();
+    const observador = "IntersectionObserver" in window
+      ? new IntersectionObserver((entradas) => {
+          entradas.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const p = visibles[e.target.dataset.i];
+            observador.unobserve(e.target);
+            if (!p || vistos.has(p.nombre)) return;
+            vistos.add(p.nombre); // un solo "view_item" por artículo y visita
+            medir("view_item", { currency: "PEN", value: p.precio, items: [itemGA(p)] });
+          });
+        }, { threshold: 0.6 })
+      : null;
+
     function mostrar(categoria) {
-      const lista = categoria === "Todo"
+      visibles = categoria === "Todo"
         ? ORDENADOS
         : ORDENADOS.filter((p) => p.categoria === categoria);
-      catalogo.innerHTML = lista.length
-        ? lista.map(tarjeta).join("")
+      catalogo.innerHTML = visibles.length
+        ? visibles.map(tarjeta).join("")
         : `<p class="vacio">No hay artículos en esta categoría.</p>`;
+      catalogo.querySelectorAll(".tarjeta").forEach((t, i) => {
+        t.dataset.i = i;
+        if (observador) observador.observe(t);
+      });
     }
+
+    // Clic en "Comprar por WhatsApp" de un artículo
+    catalogo.addEventListener("click", (e) => {
+      const boton = e.target.closest("a.btn");
+      const tarjeta = boton && boton.closest(".tarjeta");
+      const p = tarjeta && visibles[tarjeta.dataset.i];
+      if (p) medir("click_whatsapp", { currency: "PEN", value: p.precio, items: [itemGA(p)] });
+    });
+    // Clic en los enlaces generales de WhatsApp (encabezado y pie)
+    [document.getElementById("subtitulo"), document.getElementById("contacto")].forEach((el) =>
+      el.addEventListener("click", (e) => {
+        if (e.target.closest("a")) medir("click_whatsapp_general", { ubicacion: el.id });
+      })
+    );
 
     // Filtros: "Todo" más las categorías que existan en productos.js
     const categorias = ["Todo", ...new Set(PRODUCTOS.map((p) => p.categoria).filter(Boolean))];
@@ -144,6 +199,7 @@
       const chip = e.target.closest(".chip");
       if (!chip) return;
       filtros.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", c === chip));
+      medir("select_content", { content_type: "categoria", content_id: chip.dataset.cat });
       mostrar(chip.dataset.cat);
     });
 

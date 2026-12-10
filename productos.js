@@ -4,6 +4,8 @@ const WHATSAPP = "51942935803";
 const TITULO = "Productos traidos de mi viaje a USA";
 const SUBTITULO = "Escríbeme por WhatsApp para reservar.";
 const MONEDA = "S/"; // Cambia según tu moneda: "$", "S/", "€", etc.
+// ID de medición de Google Analytics 4 (formato "G-XXXXXXXXXX"). Si lo dejas vacío, no se mide nada.
+const GA_ID = "G-HEZX7QQ7YL";
 
 // ====== ARTÍCULOS ======
 // Para agregar uno, copia un bloque y cambia los datos.
