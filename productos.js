@@ -14,10 +14,21 @@ const GA_ID = "G-HEZX7QQ7YL";
 // "marca": nombre de la marca (dato interno, no se muestra en la tarjeta).
 // "stock": unidades disponibles. Si lo omites no se muestra.
 // "precioRegular": (opcional) precio en otras tiendas. Se muestra tachado con el % de ahorro; "precio" es el precio oferta.
+// "incluye": convierte el artículo en un PACK. Lista los nombres EXACTOS de los artículos incluidos.
+//   El precio de comparación (suma del "precioRegular" de cada artículo incluido), el stock (el menor de los incluidos) y el estado "vendido" se calculan solos.
 // "vendido": true marca el artículo como vendido.
 // IMPORTANTE: precioRegular y stock son DATOS DE EJEMPLO (marcados con "// EJEMPLO").
 // Reemplázalos por los reales antes de compartir la web.
 const PRODUCTOS = [
+  {
+    nombre: "Pack Apple: iPhone + Apple Watch + AirPods",
+    categoria: "Packs",
+    descripcion: "iPhone 18 Pro Max, Apple Watch SE 3 y AirPods Pro 3 en un solo pack.",
+    precio: 7050,
+    incluye: ["Apple iPhone 18 Pro Max", "Apple Watch SE 3", "Apple AirPods Pro 3"],
+    imagen: "fotos/pack-apple.webp",
+    vendido: false,
+  },
   {
     nombre: "Apple iPhone 18 Pro Max",
     marca: "Apple",
@@ -137,7 +148,7 @@ const PRODUCTOS = [
     precioRegular: 169, // EJEMPLO
     stock: 2, // EJEMPLO
     imagen: "fotos/therabreath-pasta.webp",
-    vendido: false,
+    vendido: true,
   },
   {
     nombre: "Crest pasta de dientes blanqueadora",

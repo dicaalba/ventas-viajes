@@ -52,9 +52,26 @@
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+    // Packs: el precio por separado, el stock y el estado salen de los artículos incluidos
+    const porNombre = Object.fromEntries(PRODUCTOS.map((p) => [p.nombre, p]));
+    PRODUCTOS.filter((p) => p.incluye).forEach((pack) => {
+      const items = pack.incluye.map((n) => porNombre[n]);
+      if (items.some((x) => !x)) {
+        console.warn(`Pack "${pack.nombre}": revisa los nombres en "incluye".`);
+        pack.vendido = true; // evita mostrar un pack incompleto
+        return;
+      }
+      // Precio de comprar cada artículo por separado en otras tiendas (si falta el dato, se usa el precio oferta)
+      pack.precioRegular = items.reduce((s, x) => s + (x.precioRegular || x.precio), 0);
+      pack.vendido = items.some((x) => x.vendido);
+      const stocks = items.map((x) => x.stock).filter((n) => n > 0);
+      if (stocks.length) pack.stock = Math.min(...stocks);
+    });
+    const articulos = PRODUCTOS.filter((p) => !p.incluye);
+
     // Disponibles primero, vendidos al final (se conserva el orden original dentro de cada grupo)
     const ORDENADOS = [...PRODUCTOS.filter((p) => !p.vendido), ...PRODUCTOS.filter((p) => p.vendido)];
-    const disponibles = PRODUCTOS.filter((p) => !p.vendido).length;
+    const disponibles = articulos.filter((p) => !p.vendido).length;
 
     document.title = TITULO;
     document.getElementById("titulo").textContent = TITULO;
@@ -81,20 +98,20 @@
         : `<div class="sin-foto">Foto próximamente</div>`;
       const sello = p.vendido ? `<span class="sello">Vendido</span>` : "";
 
-      // Bloque de precio: precio oferta + comparación con otras tiendas (opcional)
-      const ahorro = !p.vendido && p.precioRegular > p.precio
-        ? Math.round((1 - p.precio / p.precioRegular) * 100)
-        : 0;
-      const ahorroSoles = ahorro > 0 ? p.precioRegular - p.precio : 0;
+      // Bloque de precio: precio oferta + comparación (otras tiendas, o "por separado" en los packs)
+      const esPack = Boolean(p.incluye);
+      const referencia = p.precioRegular;
+      const ahorroSoles = !p.vendido && referencia > p.precio ? referencia - p.precio : 0;
+      const ahorro = ahorroSoles ? Math.round((ahorroSoles / referencia) * 100) : 0;
       const precio = `
         <div class="oferta">
           <div class="oferta-cabecera">
-            <span class="oferta-etiqueta">${ahorro > 0 ? "Precio oferta" : "Precio"}</span>
-            ${ahorro > 0 ? `<span class="ahorro">-${ahorro}%</span>` : ""}
+            <span class="oferta-etiqueta">${esPack ? "Precio pack" : ahorro > 0 ? "Precio oferta" : "Precio"}</span>
+            ${ahorro > 0 ? `<span class="ahorro">-${ahorro}%</span>` : esPack ? `<span class="ahorro">PACK</span>` : ""}
           </div>
           <p class="oferta-precio">${esc(MONEDA)} ${esc(p.precio)}</p>
-          ${ahorro > 0
-            ? `<p class="oferta-compara">Otras tiendas <s>${esc(MONEDA)} ${esc(p.precioRegular)}</s><br><strong>Ahorras ${esc(MONEDA)} ${esc(ahorroSoles)}</strong></p>`
+          ${ahorroSoles
+            ? `<p class="oferta-compara">Otras tiendas <s>${esc(MONEDA)} ${esc(referencia)}</s><br><strong>Ahorras ${esc(MONEDA)} ${esc(ahorroSoles)}</strong></p>`
             : ""}
         </div>`;
 
@@ -111,7 +128,7 @@
               href="https://wa.me/${WHATSAPP}?text=${msg}">${ICONO}<span>Comprar<span class="largo"> por WhatsApp</span></span></a>`;
 
       return `
-        <article class="tarjeta ${p.vendido ? "es-vendido" : ""}">
+        <article class="tarjeta ${p.vendido ? "es-vendido" : ""} ${esPack ? "es-pack" : ""}">
           <div class="foto">${foto}${sello}</div>
           <div class="info">
             <h2>${esc(p.nombre)}</h2>
