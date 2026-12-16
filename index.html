@@ -25,10 +25,22 @@
 </head>
 <body>
   <header class="cabecera">
-    <p class="meta" id="meta"></p>
-    <h1 id="titulo"></h1>
-    <p class="subtitulo" id="subtitulo"></p>
+    <div class="cabecera-texto">
+      <p class="meta" id="meta"></p>
+      <h1 id="titulo"></h1>
+      <p class="subtitulo" id="subtitulo"></p>
+    </div>
+    <button type="button" class="foto-compra" id="prueba" aria-haspopup="dialog" aria-label="Ver en grande la foto de mi compra">
+      <img src="fotos/compra-viaje-mini.webp" width="600" height="450" alt="Todos los productos que traje de mi viaje a USA" decoding="async">
+      <span class="foto-compra-pista" aria-hidden="true">Ver foto</span>
+    </button>
   </header>
+
+  <dialog class="foto-grande" id="foto-grande" aria-label="Mi compra real">
+    <form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form>
+    <img id="foto-grande-img" data-src="fotos/compra-viaje.webp" width="1400" height="1050"
+         alt="Mesa llena con todos los productos que traje de mi viaje a USA">
+  </dialog>
 
   <nav class="filtros" aria-label="Categorías">
     <div class="filtros-lista" id="filtros"></div>
@@ -88,6 +100,17 @@
     const contacto = document.getElementById("contacto");
     contacto.href = `https://wa.me/${WHATSAPP}`;
     contacto.innerHTML = `${ICONO}Escríbeme por WhatsApp`;
+
+    // Foto de la compra: la imagen grande se descarga solo al abrir la ventana
+    const dialogo = document.getElementById("foto-grande");
+    const fotoGrande = document.getElementById("foto-grande-img");
+    document.getElementById("prueba").addEventListener("click", () => {
+      if (!fotoGrande.src) fotoGrande.src = fotoGrande.dataset.src;
+      dialogo.showModal();
+      if (window.gtag) gtag("event", "ver_foto_compra");
+    });
+    // Un clic fuera de la foto (sobre el fondo oscuro) cierra la ventana; Esc también la cierra
+    dialogo.addEventListener("click", (e) => { if (e.target === dialogo) dialogo.close(); });
 
     const catalogo = document.getElementById("catalogo");
 
