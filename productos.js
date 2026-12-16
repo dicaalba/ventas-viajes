@@ -27,7 +27,7 @@ const PRODUCTOS = [
     precio: 7050,
     incluye: ["Apple iPhone 18 Pro Max", "Apple Watch SE 3", "Apple AirPods Pro 3"],
     imagen: "fotos/pack-apple.webp",
-    vendido: false,
+    vendido: true,
   },
   {
     nombre: "Apple iPhone 18 Pro Max",
@@ -38,7 +38,7 @@ const PRODUCTOS = [
     precioRegular: 5990, // EJEMPLO
     stock: 1, // EJEMPLO
     imagen: "fotos/iphone-18-pro-max.webp",
-    vendido: false,
+    vendido: true,
   },
   {
     nombre: "Depilador Philips Lumea 9000 IPL",
@@ -58,7 +58,7 @@ const PRODUCTOS = [
     descripcion: "Audífonos inalámbricos con cancelación activa de ruido.",
     precio: 800,
     precioRegular: 949, // EJEMPLO
-    stock: 2, // EJEMPLO
+    stock: 1, // EJEMPLO
     imagen: "fotos/airpods-pro-3.webp",
     vendido: false,
   },
@@ -71,7 +71,7 @@ const PRODUCTOS = [
     precioRegular: 1299, // EJEMPLO
     stock: 1, // EJEMPLO
     imagen: "fotos/apple-watch-se3.webp",
-    vendido: false,
+    vendido: true,
   },
   {
     nombre: "Kindle Oasis",
