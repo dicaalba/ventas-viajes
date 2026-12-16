@@ -101,7 +101,7 @@
       // Bloque de precio: precio oferta + comparación (otras tiendas, o "por separado" en los packs)
       const esPack = Boolean(p.incluye);
       const referencia = p.precioRegular;
-      const ahorroSoles = !p.vendido && referencia > p.precio ? referencia - p.precio : 0;
+      const ahorroSoles = referencia > p.precio ? referencia - p.precio : 0;
       const ahorro = ahorroSoles ? Math.round((ahorroSoles / referencia) * 100) : 0;
       const precio = `
         <div class="oferta">

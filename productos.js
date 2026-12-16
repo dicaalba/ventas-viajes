@@ -217,7 +217,7 @@ const PRODUCTOS = [
     vendido: true,
   },
   {
-    nombre: "Zapatillas PUMA FMagMax NITRO™ 2",
+    nombre: "Zapatillas PUMA MagMax NITRO™ 2",
     marca: "PUMA",
     categoria: "Ropa y calzado",
     descripcion: "Zapatillas de running para hombre. Talla 10 US / 43 EUR.",

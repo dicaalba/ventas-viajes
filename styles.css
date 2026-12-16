@@ -319,8 +319,8 @@ body {
 /* ===== Vendido: sello de aduana ===== */
 .es-vendido .foto img,
 .es-vendido .sin-foto { filter: grayscale(1); opacity: .45; }
-.es-vendido .oferta { background: rgba(28, 39, 51, .05); }
-.es-vendido .oferta-precio { color: var(--tinta-3); text-decoration: line-through; }
+/* Vendido: el bloque de precio se mantiene visible, solo más apagado */
+.es-vendido .oferta { opacity: .7; filter: grayscale(.7); }
 .sello {
   position: absolute;
   top: 50%;
