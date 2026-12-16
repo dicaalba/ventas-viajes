@@ -38,8 +38,14 @@
 
   <dialog class="foto-grande" id="foto-grande" aria-label="Mi compra real">
     <form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form>
-    <img id="foto-grande-img" data-src="fotos/compra-viaje.webp" width="1400" height="1050"
-         alt="Mesa llena con todos los productos que traje de mi viaje a USA">
+    <figure class="foto-grande-marco">
+      <img id="foto-grande-img" data-src="fotos/compra-viaje.webp" width="1400" height="1050"
+           alt="Mesa llena con todos los productos que traje de mi viaje a USA">
+      <figcaption>
+        <strong>Productos que traje de mi viaje a USA</strong>
+        <a id="foto-contacto" target="_blank" rel="noopener"></a>
+      </figcaption>
+    </figure>
   </dialog>
 
   <nav class="filtros" aria-label="Categorías">
@@ -111,6 +117,11 @@
     });
     // Un clic fuera de la foto (sobre el fondo oscuro) cierra la ventana; Esc también la cierra
     dialogo.addEventListener("click", (e) => { if (e.target === dialogo) dialogo.close(); });
+
+    // Enlace de contacto dentro de la ventana de la foto
+    const fotoContacto = document.getElementById("foto-contacto");
+    fotoContacto.href = `https://wa.me/${WHATSAPP}`;
+    fotoContacto.textContent = SUBTITULO;
 
     const catalogo = document.getElementById("catalogo");
 
@@ -223,7 +234,7 @@
       if (p) medir("click_whatsapp", { currency: "PEN", value: p.precio, items: [itemGA(p)] });
     });
     // Clic en los enlaces generales de WhatsApp (encabezado y pie)
-    [document.getElementById("subtitulo"), document.getElementById("contacto")].forEach((el) =>
+    [document.getElementById("subtitulo"), document.getElementById("contacto"), fotoContacto].forEach((el) =>
       el.addEventListener("click", (e) => {
         if (e.target.closest("a")) medir("click_whatsapp_general", { ubicacion: el.id });
       })

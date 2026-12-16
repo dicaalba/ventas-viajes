@@ -135,14 +135,44 @@ body {
   overflow: visible;
 }
 .foto-grande::backdrop { background: rgba(28, 39, 51, .75); }
+.foto-grande-marco {
+  margin: 0;
+  border-radius: var(--radio-tarjeta);
+  overflow: hidden;
+  background: var(--oferta-fondo);
+}
 .foto-grande img {
   display: block;
   width: auto;
   height: auto;
   max-width: 96vw;
-  max-height: 90vh;
-  border-radius: 12px;
+  max-height: calc(96vh - 88px);
 }
+.foto-grande figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--e3) var(--e4);
+}
+.foto-grande figcaption strong {
+  font-family: var(--fuente-titulo);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: var(--tinta);
+}
+.foto-grande figcaption a {
+  align-self: flex-start;
+  color: var(--accion);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.foto-grande figcaption a:hover { color: var(--accion-hover); }
+.foto-grande figcaption a:focus-visible { outline: 2px solid var(--accion); outline-offset: 2px; border-radius: 2px; }
 .cerrar {
   position: absolute;
   top: var(--e2);
