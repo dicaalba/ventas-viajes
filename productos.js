@@ -91,8 +91,8 @@ const PRODUCTOS = [
     marca: "PUMA",
     categoria: "Ropa y calzado",
     descripcion: "Zapatillas de running para hombre. Talla 9 US / 42 EUR.",
-    precio: 600,
-    precioRegular: 749, // EJEMPLO
+    precio: 480,
+    precioRegular: 679, // EJEMPLO
     stock: 1, // EJEMPLO
     imagen: "fotos/puma.webp",
     vendido: false,
