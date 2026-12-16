@@ -227,4 +227,15 @@ const PRODUCTOS = [
     imagen: "fotos/puma-verde.webp",
     vendido: true,
   },
+  {
+    nombre: "Mini PC",
+    marca: "Acemagician",
+    categoria: "Tecnología",
+    descripcion: "Con un procesador AMD Ryzen 7 6800H de 8 núcleos. 16GB de memoria DDR5 y un SSD PCIe de 512GB",
+    precio: 2079,
+    precioRegular: 2479, // EJEMPLO
+    stock: 1, // EJEMPLO
+    imagen: "fotos/pc-windows.webp",
+    vendido: true,
+  },
 ];
