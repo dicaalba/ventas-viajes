@@ -195,14 +195,36 @@ const PRODUCTOS = [
     vendido: false,
   },
   {
-    nombre: "La Roche-Posay crema facial hidratante Double Repair",
-    marca: "La Roche-Posay",
+    nombre: "Crema Redness Solutions Relief",
+    marca: "Clinique",
     categoria: "Belleza",
-    descripcion: "Crema hidratante para el rostro. 75 ml.",
-    precio: 130,
-    precioRegular: 179, // EJEMPLO
-    stock: 3, // EJEMPLO
-    imagen: "fotos/la-roche-posay-crema.webp",
-    vendido: false,
+    descripcion: "Crema para la rosácea. 50 ml.",
+    precio: 200,
+    precioRegular: 279, // EJEMPLO
+    stock: 1, // EJEMPLO
+    imagen: "fotos/crema-clinique.webp",
+    vendido: true,
+  },
+  {
+    nombre: "Zapatillas PUMA Magmax Nitro 2",
+    marca: "PUMA",
+    categoria: "Ropa y calzado",
+    descripcion: "Zapatillas de running para hombre. Talla 10 US / 43 EUR.",
+    precio: 650,
+    precioRegular: 729, // EJEMPLO
+    stock: 1, // EJEMPLO
+    imagen: "fotos/puma-blanco.webp",
+    vendido: true,
+  },
+  {
+    nombre: "Zapatillas PUMA FMagMax NITRO™ 2",
+    marca: "PUMA",
+    categoria: "Ropa y calzado",
+    descripcion: "Zapatillas de running para hombre. Talla 10 US / 43 EUR.",
+    precio: 650,
+    precioRegular: 729, // EJEMPLO
+    stock: 1, // EJEMPLO
+    imagen: "fotos/puma-verde.webp",
+    vendido: true,
   },
 ];
