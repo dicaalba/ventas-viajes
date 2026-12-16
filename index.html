@@ -66,6 +66,27 @@
     // Ícono de burbuja de chat para el botón de contacto
     const ICONO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7 3 3 6.6 3 11c0 2 .8 3.8 2.2 5.2L4 21l4.2-1.5c1.1.3 2.3.5 3.8.5 5 0 9-3.6 9-8s-4-9-9-9z"/></svg>`;
 
+    // Ícono de compartir
+    const ICONO_COMPARTIR = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7L8 9.8C7.500 9.300 6.800 9 6 9c-1.700 0-3 1.300-3 3s1.300 3 3 3c.8 0 1.500-.3 2-.8l7.100 4.200c-.1.200-.1.400-.1.600 0 1.600 1.300 2.900 2.900 2.900s2.900-1.300 2.900-2.900-1.200-2.900-2.800-2.900z"/></svg>`;
+
+    // Identificador del producto para el enlace directo (#apple-airpods-pro-3)
+    const slug = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+    // Mensaje listo para enviar por WhatsApp a quien elijas
+    function urlCompartir(p) {
+      const ref = p.precioRegular;
+      const ahorro = ref > p.precio ? ref - p.precio : 0;
+      const lineas = [
+        `*${p.nombre}*`,
+        p.descripcion,
+        `Precio oferta: ${MONEDA} ${p.precio}` + (ahorro ? ` (otras tiendas ${MONEDA} ${ref}, ahorras ${MONEDA} ${ahorro})` : ""),
+        "",
+        `Míralo aquí: ${SITIO}p/${slug(p.nombre)}/`,
+      ];
+      return `https://wa.me/?text=${encodeURIComponent(lineas.join("\n"))}`;
+    }
+
     // Escapa texto para evitar insertar HTML no deseado
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -150,20 +171,27 @@
         </div>`;
 
       // Unidades disponibles (opcional). Con 1 o 2 se resalta la escasez
-      let stock = "";
+      // Los vendidos ocupan el mismo espacio (línea + botón) para que los bloques de precio queden alineados
+      let stock = p.vendido
+        ? `<p class="stock agotado"><span class="punto" aria-hidden="true"></span>Ya no disponible</p>`
+        : "";
       if (!p.vendido && p.stock > 0) {
         const texto = p.stock === 1 ? "Última unidad" : `${p.stock} unidades disponibles`;
         stock = `<p class="stock ${p.stock <= 2 ? "poco" : ""} ${p.stock === 1 ? "ultima" : ""}"><span class="punto" aria-hidden="true"></span>${texto}</p>`;
       }
 
       const accion = p.vendido
-        ? ""
+        ? `<span class="btn btn-vendido" aria-disabled="true">Vendido</span>`
         : `<a class="btn" target="_blank" rel="noopener" aria-label="Comprar ${esc(p.nombre)} por WhatsApp"
               href="https://wa.me/${WHATSAPP}?text=${msg}">${ICONO}<span>Comprar<span class="largo"> por WhatsApp</span></span></a>`;
 
+      // Botón de compartir sobre la foto (solo en productos disponibles)
+      const compartir = p.vendido ? "" : `<a class="btn-compartir" target="_blank" rel="noopener" title="Compartir por WhatsApp"
+              aria-label="Compartir ${esc(p.nombre)} por WhatsApp" href="${urlCompartir(p)}">${ICONO_COMPARTIR}</a>`;
+
       return `
-        <article class="tarjeta ${p.vendido ? "es-vendido" : ""} ${esPack ? "es-pack" : ""}">
-          <div class="foto">${foto}${sello}</div>
+        <article id="${slug(p.nombre)}" class="tarjeta ${p.vendido ? "es-vendido" : ""} ${esPack ? "es-pack" : ""}">
+          <div class="foto">${foto}${sello}${compartir}</div>
           <div class="info">
             <h2>${esc(p.nombre)}</h2>
             <p class="detalle">${esc(p.descripcion)}</p>
@@ -228,10 +256,15 @@
 
     // Clic en "Comprar por WhatsApp" de un artículo
     catalogo.addEventListener("click", (e) => {
-      const boton = e.target.closest("a.btn");
+      const boton = e.target.closest("a.btn, a.btn-compartir");
       const tarjeta = boton && boton.closest(".tarjeta");
       const p = tarjeta && visibles[tarjeta.dataset.i];
-      if (p) medir("click_whatsapp", { currency: "PEN", value: p.precio, items: [itemGA(p)] });
+      if (!p) return;
+      if (boton.classList.contains("btn-compartir")) {
+        medir("share", { method: "whatsapp", content_type: "producto", item_id: p.nombre });
+      } else {
+        medir("click_whatsapp", { currency: "PEN", value: p.precio, items: [itemGA(p)] });
+      }
     });
     // Clic en los enlaces generales de WhatsApp (encabezado y pie)
     [document.getElementById("subtitulo"), document.getElementById("contacto"), fotoContacto].forEach((el) =>
@@ -255,6 +288,14 @@
     });
 
     mostrar("Todo");
+
+    // Enlace directo a un producto (#apple-airpods-pro-3): se muestra centrado y resaltado un momento
+    const destino = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (destino && destino.classList.contains("tarjeta")) {
+      destino.scrollIntoView({ block: "center" });
+      destino.classList.add("destacada");
+      setTimeout(() => destino.classList.remove("destacada"), 2500);
+    }
   </script>
 </body>
 </html>
